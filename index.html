@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrew Harlin | Mechanical Engineering Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1e3a8a;
+      --accent-soft: #dbeafe;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a {
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Layout */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    /* Hero / About */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #172554;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      text-decoration: none;
+    }
+
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .pill {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.85rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* Case Study */
+    .case-study {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    .meta-line {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    figure.media-card {
+      margin: 0;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    figure.media-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+    }
+
+    figcaption {
+      padding: 0.65rem 0.85rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .cs-block {
+      margin-top: 1.15rem;
+    }
+
+    ul.clean-list {
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    ul.clean-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Archive Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .card figure.media-card img {
+      height: 210px;
+    }
+
+    /* Resume */
+    .resume-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .resume-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .resume-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .resume-item {
+      margin-bottom: 1rem;
+    }
+
+    .resume-item-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .resume-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      header, .hero-actions, .no-print, footer {
+        display: none;
+      }
+      body {
+        background: #ffffff;
+      }
+      .case-study, .resume-box, .hero, .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#about">Andrew Harlin</a>
+      <nav aria-label="Primary Navigation">
+        <a href="#about">About Me</a>
+        <a href="#projects">Projects</a>
+        <a href="#resume">Résumé</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ABOUT ME -->
+    <section id="about" class="hero">
+      <span class="section-tag">About Me</span>
+      <h1>Andrew Harlin</h1>
+      <p>
+        Mechanical Engineering sophomore at the University of Colorado Boulder (Expected May 2029) and a
+        Certified SOLIDWORKS Associate (CSWA). I focus on vibration sensing, embedded data
+        acquisition, and design for 3D-printed manufacturing, turning practical campus and hardware problems
+        into reliable prototypes.
+      </p>
+      <p>
+        Originally from San Diego, CA, I bring hands-on fabrication experience (SOLIDWORKS, 3D printing,
+        laser cutting, ESP32 microcontrollers, C++, MATLAB, and Python) along with clear communication and
+        teamwork from mentoring, coaching, and volunteer work.
+      </p>
+
+      <div class="pill-grid" aria-label="Core Technical Skills">
+        <span class="pill">SOLIDWORKS (CSWA)</span>
+        <span class="pill">3D Printing &amp; DfM</span>
+        <span class="pill">Laser Cutting</span>
+        <span class="pill">ESP32 &amp; Accelerometers</span>
+        <span class="pill">C++</span>
+        <span class="pill">MATLAB &amp; Python</span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View Engineering Projects</a>
+        <a class="btn btn-secondary" href="#resume">Digital Résumé</a>
+      </div>
+    </section>
+
+    <!-- PROJECTS & CASE STUDY -->
+    <section id="projects">
+      <div class="section-header">
+        <span class="section-tag">Engineering Portfolio</span>
+        <h2>Projects &amp; Design Case Studies</h2>
+        <p>
+          Detailed case studies highlight problem framing, design solutions, visual documentation, and individual
+          contributions.
+        </p>
+      </div>
+
+      <!-- FEATURED CASE STUDY: WASHING MACHINE PROJECT -->
+      <article class="case-study" aria-labelledby="laundry-title">
+        <span class="section-tag">Featured Case Study • Engineering Projects (CU Boulder)</span>
+        <h3 id="laundry-title">Laundry Machine Vibration Monitoring System</h3>
+        <p class="meta-line">
+          <strong>Role:</strong> Manufacturing Design Lead (5-Person Team) &nbsp;|&nbsp;
+          <strong>Timeline:</strong> August 2026 – December 2026
+        </p>
+
+        <div class="media-grid">
+          <figure class="media-card">
+            <img src="light gray background.jpg" alt="Exploded CAD rendering of the enclosure housing an ESP32, wiring, and accelerometer with lid" />
+            <figcaption>CAD rendering of the sensor enclosure, top lid, internal wiring, and accelerometer layout.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="final prj setup.jpg" alt="Prototype hardware enclosures, microcontroller, and test rig on workbench" />
+            <figcaption>Hardware prototype enclosures, electronics, and test setup on the workbench.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="GEEN poster.png" alt="Wash Watch: Washing Machine Vibration Monitor team project poster" />
+            <figcaption>Wash Watch project poster summarizing problem statement, design, testing, and results.</figcaption>
+          </figure>
+        </div>
+
+        <div class="cs-block">
+          <h3>1. Problem Statement</h3>
+          <p>
+            Students living in Williams Village residence halls often waste time walking to laundry rooms only to
+            find washing machines occupied or idle without clear status updates. Our 5-person team set out to build
+            a practical sensor network that detects when washing machines are actively running and communicates
+            real-time machine availability to residents.
+          </p>
+        </div>
+
+        <div class="cs-block">
+          <h3>2. Description of Design Solution</h3>
+          <p>
+            We developed a distributed sensing system paired with a live availability display. Each monitored
+            washing machine uses a rear-mounted enclosure housing an <strong>ESP32 microcontroller</strong> and an
+            <strong>accelerometer</strong> to capture mechanical vibration signatures associated with machine operation.
+            Embedded <strong>C++</strong> firmware samples vibration data from the sensor, while a web dashboard
+            displays real-time machine availability for residents.
+          </p>
+        </div>
+
+        <div class="cs-block">
+          <h3>3. Individual Contributions &amp; Growth</h3>
+          <ul class="clean-list">
+            <li>
+              <strong>Manufacturing &amp; Enclosure Design:</strong> Served as Manufacturing Design Lead on a
+              five-person team, designing and 3D printing rear-mounted enclosures tailored to house the ESP32
+              and accelerometer reliably.
+            </li>
+            <li>
+              <strong>Embedded Firmware:</strong> Wrote C++ firmware to sample washing machine vibration signals
+              for operating-state detection.
+            </li>
+            <li>
+              <strong>Web Dashboard &amp; System Integration:</strong> Collaborated on the web dashboard to display
+              real-time machine availability to end users.
+            </li>
+            <li>
+              <strong>What I Learned &amp; How I Grew:</strong> Bridging mechanical enclosure design with embedded
+              sensing reinforced how physical mounting, manufacturability, and firmware sampling interact in real
+              hardware—strengthening my design-for-3D-printing and cross-functional teamwork skills.
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PAST PROJECT HIGHLIGHT -->
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-media-grid">
+            <figure class="media-card">
+              <img src="Tape Dispenser Render.png" alt="3D CAD rendering of a tape dispenser showing contoured body, inner core holder, and blade" />
+              <figcaption>3D CAD rendering of the tape dispenser body, hub component, and blade.</figcaption>
+            </figure>
+            <figure class="media-card">
+              <img src="tape_dispenser_drawings.jpg" alt="SOLIDWORKS engineering drawing of the tape dispenser base with orthographic views, Section A-A, isometric view, and dimensions" />
+              <figcaption>SOLIDWORKS drawing showing orthographic views, Section A-A, isometric view, and callouts.</figcaption>
+            </figure>
+          </div>
+          <span class="section-tag">CAD and Fabrication Final Project • April 2026 – May 2026</span>
+          <h3>Tape Dispenser 3D Model</h3>
+          <p>
+            Created as my final project for CAD and Fabrication, I took physical measurements of a desktop tape
+            dispenser and used advanced SOLIDWORKS modeling techniques to accurately capture its curved outer
+            contour, recessed tape channel, internal hub geometry, and separate blade and core components.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- DIGITAL RESUME -->
+    <section id="resume">
+      <div class="section-header">
+        <span class="section-tag">Digital Résumé</span>
+        <h2>Andrew Harlin — Résumé</h2>
+        <p class="no-print">
+          You can also upload your <code>Andrew_Harlin_2026.pdf</code> file to your site/Google Drive and link it
+          here, or use the print button to save a PDF version.
+        </p>
+      </div>
+
+      <div class="resume-box">
+        <div class="resume-top">
+          <div>
+            <h3>ANDREW HARLIN</h3>
+            <p class="resume-sub">
+              San Diego, CA | andrewlharlin@gmail.com | 619-436-6055 |
+              <a href="https://www.linkedin.com/in/andrew-harlin-10728b23b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary no-print" onclick="window.print()">
+            Print / Save Résumé PDF
+          </button>
+        </div>
+
+        <div class="resume-section">
+          <h3>Summary</h3>
+          <p>
+            Mechanical Engineering sophomore and Certified SOLIDWORKS Associate with hands-on experience in
+            vibration sensing, embedded data acquisition, and design for 3D-printed manufacturing. Seeking a
+            summer engineering internship to apply design, testing, and data analysis skills to solve real-world
+            engineering challenges and contribute to innovative engineering solutions.
+          </p>
+        </div>
+
+        <div class="resume-section">
+          <h3>Education</h3>
+          <div class="resume-item">
+            <div class="resume-item-header">
+              <span>University of Colorado Boulder, Boulder, CO — B.S. Mechanical Engineering</span>
+              <span>Expected May 2029</span>
+            </div>
+            <p class="resume-sub">
+              GPA: 3.00 | Relevant Coursework: Statics and Structures, Calculus III, CAD and Fabrication,
+              Engineering Computing, Engineering Projects, Experimental Physics Lab &amp; Materials Science
+            </p>
+          </div>
+        </div>
+
+        <div class="resume-section">
+          <h3>Engineering Projects</h3>
+          <div class="resume-item">
+            <div class="resume-item-header">
+              <span>Manufacturing Design Lead, Laundry Machine Vibration Monitoring System — Engineering Projects, CU Boulder</span>
+              <span>August 2026 – December 2026</span>
+            </div>
+            <ul class="clean-list">
+              <li>
+                Lead manufacturing design on a 5-person team building a sensor network that detects washing machine
+                operating state in Williams Village residence halls and reports availability to residents.
+              </li>
+              <li>Designed and 3D printed rear-mounted enclosures, housing an ESP32 and accelerometer.</li>
+              <li>Built firmware in C++ to sample machine vibration.</li>
+              <li>Developing a web dashboard to display real-time machine availability.</li>
+            </ul>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-header">
+              <span>Tape Dispenser 3D Model — CAD and Fabrication, CU Boulder</span>
+              <span>April 2026 – May 2026</span>
+            </div>
+            <ul class="clean-list">
+              <li>
+                Modeled a desktop tape dispenser using precision measurements and advanced CAD techniques to capture
+                the curved body, internal hub assembly, and cutting blade geometry.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="resume-section">
+          <h3>Experience</h3>
+          <div class="resume-item">
+            <div class="resume-item-header">
+              <span>Surf Instructor — Autism Society of San Diego, San Diego, CA</span>
+              <span>Summer 2026</span>
+            </div>
+            <p>
+              Taught 1:1 surfing and water safety to participants ages 5–40 with autism, adapting instruction to
+              each person's communication style and comfort level.
+            </p>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-header">
+              <span>Busser — Jake's Del Mar, Del Mar, CA</span>
+              <span>Summer 2026</span>
+            </div>
+            <p>
+              Cleared and reset tables in a high-volume oceanfront restaurant, coordinating with servers and
+              kitchen staff to keep service on pace during peak hours.
+            </p>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-header">
+              <span>Junior Lifeguard Intern — City of Solana Beach, Solana Beach, CA</span>
+              <span>Summers 2023 &amp; 2024</span>
+            </div>
+            <p>
+              Supervised groups of up to 20 participants ages 7–16 in fitness drills, ocean safety, and
+              lifesaving training, managing setup and equipment.
+            </p>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-header">
+              <span>Intern — Rinse Dental, San Francisco, CA</span>
+              <span>March 2023</span>
+            </div>
+            <p>
+              Analyzed patient demand and local competitor offerings to identify opportunities for new services.
+            </p>
+          </div>
+        </div>
+
+        <div class="resume-section">
+          <h3>Activities &amp; Volunteering</h3>
+          <ul class="clean-list">
+            <li><strong>American Society of Mechanical Engineers, Student Member</strong> (September 2025 – Present)</li>
+            <li><strong>Father Joe's Villages, Volunteer</strong> (2021 – 2025)</li>
+            <li><strong>GiGi's Playhouse, Volunteer</strong> (2021 – 2025)</li>
+          </ul>
+        </div>
+
+        <div class="resume-section">
+          <h3>Skills &amp; Certifications</h3>
+          <ul class="clean-list">
+            <li><strong>Certifications:</strong> Certified SOLIDWORKS Associate (CSWA)</li>
+            <li><strong>Software:</strong> SOLIDWORKS, MATLAB, Python, C++, Excel</li>
+            <li><strong>Hardware &amp; Fabrication:</strong> ESP32 microcontrollers, accelerometers and sensor integration, 3D printing, laser cutting</li>
+            <li><strong>Languages:</strong> French (fluent)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-header">
+        <span class="section-tag">Contact</span>
+        <h2>Get in Touch</h2>
+        <p>
+          Email: <a href="mailto:andrewlharlin@gmail.com">andrewlharlin@gmail.com</a> &nbsp;|&nbsp;
+          Phone: <a href="tel:6194366055">619-436-6055</a> &nbsp;|&nbsp;
+          LinkedIn: <a href="https://www.linkedin.com/in/andrew-harlin-10728b23b" target="_blank" rel="noopener noreferrer">linkedin.com/in/andrew-harlin-10728b23b</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Andrew Harlin • B.S. Mechanical Engineering, University of Colorado Boulder
+  </footer>
+</body>
+</html>
